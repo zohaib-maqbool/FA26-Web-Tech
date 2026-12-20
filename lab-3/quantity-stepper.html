@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantity Stepper | Lab 3</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="page">
+        <a class="back-link" href="README.md">SAVY THRIFT / LAB 3</a>
+
+        <section class="card">
+            <p class="eyebrow">DRILL 01</p>
+            <h1>Quantity Stepper</h1>
+            <p class="description">Use the buttons to increase or decrease the quantity. It cannot go below 1.</p>
+
+            <div class="stepper">
+                <button type="button" id="decrease-button" aria-label="Decrease quantity">−</button>
+                <span id="quantity" aria-live="polite">1</span>
+                <button type="button" id="increase-button" aria-label="Increase quantity">+</button>
+            </div>
+
+            <p class="hint">Minimum quantity: 1</p>
+        </section>
+    </main>
+
+    <script>
+        // Get the buttons and the number from the page.
+        let decreaseButton = document.getElementById("decrease-button");
+        let increaseButton = document.getElementById("increase-button");
+        let quantityText = document.getElementById("quantity");
+
+        // The quantity starts at 1.
+        let quantity = 1;
+
+        // Increase the quantity when the plus button is clicked.
+        increaseButton.addEventListener("click", function() {
+            quantity++;
+            quantityText.textContent = quantity;
+        });
+
+        // Decrease the quantity, but do not allow it to go below 1.
+        decreaseButton.addEventListener("click", function() {
+            if (quantity > 1) {
+                quantity--;
+                quantityText.textContent = quantity;
+            }
+        });
+    </script>
+</body>
+</html>
