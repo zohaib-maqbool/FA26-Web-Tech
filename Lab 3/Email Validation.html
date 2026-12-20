@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Validation | Lab 3</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="page">
+        <a class="back-link" href="README.md">SAVY THRIFT / LAB 3</a>
+        <section class="card">
+            <p class="eyebrow">DRILL 03</p>
+            <h1>Email Validation</h1>
+            <p class="description">
+                Enter an email address. The message below will tell you if its format is valid.
+            </p>
+            <label for="email-input">Email address</label>
+            <input type="email" id="email-input" placeholder="name@example.com" autocomplete="email">
+            <p id="email-message" class="validation-message" aria-live="polite">Your result will appear here.</p>
+        </section>
+    </main>
+    <script>
+        let emailInput = document.getElementById("email-input");
+        let emailMessage = document.getElementById("email-message");
+        let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        emailInput.addEventListener("input", function () {
+            let email = emailInput.value.trim();
+
+            if (email === "") {
+                emailMessage.textContent = "Your result will appear here.";
+                emailMessage.className = "validation-message";
+                return;
+            }
+
+            if (emailPattern.test(email)) {
+                emailMessage.textContent = "✓ This email address looks valid.";
+                emailMessage.className = "validation-message success";
+            } else {
+                emailMessage.textContent = "✗ Please enter a valid email address.";
+                emailMessage.className = "validation-message error";
+            }
+        });
+    </script>
+</body>
+</html>
