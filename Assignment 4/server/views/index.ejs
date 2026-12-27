@@ -1,1 +1,11 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Savy Thrift</title><link rel="stylesheet" href="/css/style.css"></head><body><div class="announcement">PRE-LOVED STYLE. FRESH FINDS. EVERY DAY.</div><%- include('partials/navbar') %><section class="hero"><p>THRIFT SMART. DRESS DIFFERENT.</p><h1>FIND YOUR<br><span>NEXT FAVOURITE.</span></h1><a class="button" href="#products">SHOP NOW</a></section><main class="container" id="products"><h2>Latest Finds</h2><p id="product-message">Products are loaded from MongoDB through the REST API.</p><div class="grid" id="product-list"><% products.forEach(product => { %><article class="card"><a href="/product/<%= product._id %>"><img src="<%= product.image %>" alt="<%= product.name %>"><h3><%= product.name %></h3></a><p>Rs. <%= product.price.toLocaleString('en-PK') %></p><button class="add-to-cart-button" data-id="<%= product._id %>">ADD TO CART</button></article><% }) %></div></main><%- include('partials/footer') %><script src="/js/store.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Savy Thrift | Thrift Smart. Dress Different.</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+  <div class="announcement">PRE-LOVED STYLE. FRESH FINDS. EVERY DAY.</div>
+  <%- include('partials/navbar') %>
+  <section class="hero"><p>CURATED SECONDHAND FASHION</p><h1>OLD CLOTHES.<br><span>NEW ENERGY.</span></h1><a class="button" href="#products">EXPLORE THE DROP</a></section>
+  <main class="container" id="products"><h2>THE LATEST DROP</h2><p id="product-message">Loading products from the database...</p><div class="grid" id="product-list"></div></main>
+  <%- include('partials/footer') %>
+  <script src="/js/store.js"></script>
+</body></html>
