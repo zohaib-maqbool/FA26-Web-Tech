@@ -1,0 +1,762 @@
+:root { /* Store the shared colors used across the website. */
+    --lime: #a4ff16; /* Set the bright green brand accent. */
+    --black: #101110; /* Set the main text color. */
+    --muted: #72766f; /* Set the softer text color. */
+    --off: #f6f7f2; /* Set the light background color. */
+} /* Finish the shared color variables. */
+
+* { /* Apply one predictable box model to every element. */
+    box-sizing: border-box; /* Include padding and border inside element sizes. */
+} /* Finish the global box model rule. */
+
+html { /* Set page-wide browser behavior. */
+    scroll-behavior: smooth; /* Animate movement to page sections. */
+} /* Finish the HTML rule. */
+
+body { /* Set the default page appearance. */
+    margin: 0; /* Remove the browser's default outer margin. */
+    color: var(--black); /* Use the shared dark text color. */
+    font-family: Arial, Helvetica, sans-serif; /* Use a readable system font. */
+    background: #fff; /* Keep the main page background white. */
+} /* Finish the body rule. */
+
+a { /* Set the default appearance of links. */
+    text-decoration: none; /* Remove the default underline. */
+    color: inherit; /* Use the surrounding text color. */
+} /* Finish the link rule. */
+
+button { /* Set pointer behavior for buttons. */
+    cursor: pointer; /* Show that buttons can be clicked. */
+} /* Finish the button rule. */
+
+.announcement-bar { /* Style the bright message strip at the top. */
+    background: var(--lime); /* Use the store's lime accent color. */
+    text-align: center; /* Center the announcement text. */
+    padding: 9px; /* Add space around the text. */
+    font-size: 11px; /* Keep the announcement compact. */
+    letter-spacing: 2px; /* Spread the uppercase letters slightly. */
+    font-weight: 800; /* Make the announcement bold. */
+} /* Finish the announcement strip. */
+
+.site-header { /* Style the dark navigation background. */
+    background: #0a0a0a; /* Use near-black behind the navigation. */
+} /* Finish the site header rule. */
+
+.navbar { /* Control the vertical size of the navigation bar. */
+    padding: 7px 0; /* Add a little top and bottom space. */
+} /* Finish the navbar rule. */
+
+.navbar-brand, .footer-logo-text { /* Style the store name in the header and footer. */
+    color: var(--lime) !important; /* Keep the brand name lime green. */
+    font-size: 24px; /* Make the brand name easy to see. */
+    font-weight: 900; /* Make the brand name very bold. */
+    letter-spacing: 1px; /* Add space between brand letters. */
+} /* Finish the brand text rule. */
+
+.navbar-brand span { /* Style the final dot in the brand name. */
+    color: white; /* Make the dot white for contrast. */
+} /* Finish the brand dot rule. */
+
+.navbar-brand:hover, .navbar-brand:focus { /* Keep the brand color stable during interaction. */
+    color: var(--lime) !important; /* Prevent Bootstrap from changing the brand color. */
+} /* Finish the brand interaction rule. */
+
+.navigation-links { /* Arrange the header links in a row. */
+    display: flex; /* Place navigation links beside each other. */
+    align-items: center; /* Vertically center the links. */
+    gap: 25px; /* Add space between links. */
+    color: white; /* Use white text on the dark header. */
+    font-size: 11px; /* Keep navigation text compact. */
+    font-weight: 800; /* Make navigation labels bold. */
+    letter-spacing: 1px; /* Space out uppercase labels. */
+} /* Finish the navigation links rule. */
+
+.navigation-links a:hover, .navigation-links a.active { /* Highlight the current or hovered link. */
+    color: var(--lime); /* Use the bright store accent. */
+} /* Finish the navigation highlight rule. */
+
+.navigation-links a#account-link { /* Keep the account link readable in the header. */
+    color: var(--lime); /* Highlight login and logout actions. */
+} /* Finish the account link rule. */
+
+.navigation-cart-link { /* Style the cart link and cart count. */
+    color: var(--lime); /* Highlight the cart in the navigation. */
+    white-space: nowrap; /* Keep the cart label on one line. */
+} /* Finish the cart link rule. */
+
+.navigation-cart-link small { /* Style the number beside the cart label. */
+    font-size: 11px; /* Keep the count smaller than the label. */
+} /* Finish the cart count rule. */
+
+.nav-checkbox, .nav-toggle-button { /* Hide mobile menu controls on larger screens. */
+    display: none; /* The mobile menu is not needed on desktop. */
+} /* Finish the hidden mobile menu controls. */
+
+.hero { /* Style the main homepage banner. */
+    background: #141615; /* Use the dark hero background from Assignment 3. */
+    color: white; /* Make hero text white. */
+} /* Finish the hero section rule. */
+
+.hero-layout { /* Arrange hero text and image side by side. */
+    display: grid; /* Use CSS Grid for the two-column layout. */
+    grid-template-columns: 1.1fr 1fr; /* Give the text slightly more room than the image. */
+    min-height: 480px; /* Give the hero enough height. */
+} /* Finish the hero layout rule. */
+
+.hero-content { /* Position the hero text inside its column. */
+    align-self: center; /* Vertically center the hero content. */
+    padding: 60px 35px 60px 0; /* Add breathing room around the text. */
+} /* Finish the hero content rule. */
+
+.section-label { /* Style small uppercase section labels. */
+    color: #6eaa09; /* Use a darker green for readable labels. */
+    font-size: 11px; /* Keep labels smaller than section headings. */
+    letter-spacing: 2.3px; /* Spread label letters. */
+    font-weight: 800; /* Make labels bold. */
+} /* Finish the section label rule. */
+
+.hero h1 { /* Style the main hero heading. */
+    font-size: clamp(48px, 6vw, 88px); /* Scale the heading between phone and desktop sizes. */
+    font-weight: 950; /* Make the heading very bold. */
+    line-height: .98; /* Keep the two heading lines close together. */
+    letter-spacing: -3px; /* Tighten the large heading letters. */
+    margin: 20px 0; /* Add space above and below the heading. */
+} /* Finish the hero heading rule. */
+
+.hero h1 em, .promotional-banner em { /* Highlight important words in promotional headings. */
+    font-style: normal; /* Keep highlighted words upright, not italic. */
+    color: var(--lime); /* Use the lime accent color. */
+} /* Finish the highlighted heading rule. */
+
+.hero p { /* Style the short hero description. */
+    color: #b7bdb7; /* Use light grey text on the dark background. */
+    max-width: 440px; /* Prevent long lines from becoming hard to read. */
+    line-height: 1.8; /* Add comfortable line spacing. */
+    font-size: 15px; /* Set a readable paragraph size. */
+} /* Finish the hero description rule. */
+
+.button-lime { /* Style the main call-to-action buttons. */
+    background: var(--lime); /* Use the store accent as the button background. */
+    color: #0a0a0a; /* Use dark button text for contrast. */
+    border: 0; /* Remove the default button border. */
+    border-radius: 0; /* Keep the square-edged store design. */
+    padding: 15px 23px; /* Make the button easy to click. */
+    font-size: 12px; /* Use compact uppercase button text. */
+    font-weight: 900; /* Make button labels bold. */
+    letter-spacing: 1px; /* Space out button letters. */
+    margin-top: 18px; /* Separate the button from nearby text. */
+} /* Finish the lime button rule. */
+
+.button-lime:hover { /* Change the button slightly when hovered. */
+    background: #c0ff60; /* Use a lighter green on hover. */
+    color: #0a0a0a; /* Keep button text dark. */
+} /* Finish the button hover rule. */
+
+.hero-image { /* Show the fashion image beside the hero text. */
+    background: linear-gradient(90deg, #14161522, #14161500), url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85') center 35% / cover; /* Add a dark overlay and cover the image area. */
+    min-height: 300px; /* Keep the image visible on short screens. */
+} /* Finish the hero image rule. */
+
+.store-benefits { /* Style the horizontal benefit strip. */
+    background: var(--off); /* Use the shared soft background. */
+    padding: 22px 0; /* Add vertical spacing. */
+    font-size: 11px; /* Keep benefit labels compact. */
+    font-weight: 800; /* Make benefit labels bold. */
+    letter-spacing: 1px; /* Spread the benefit letters. */
+} /* Finish the benefit strip rule. */
+
+.content-section { /* Set spacing around homepage content sections. */
+    padding-top: 70px; /* Separate sections from the content above. */
+    padding-bottom: 35px; /* Add space below each section. */
+} /* Finish the content section rule. */
+
+.content-section-header { /* Arrange section heading and secondary information. */
+    display: flex; /* Place heading and count on one row. */
+    align-items: end; /* Align text along the bottom edge. */
+    justify-content: space-between; /* Push heading and count to opposite sides. */
+    gap: 15px; /* Keep them separated on narrow screens. */
+    margin-bottom: 25px; /* Add space before the section content. */
+} /* Finish the section heading layout. */
+
+.content-section h2, .product-highlights h2 { /* Style section headings. */
+    font-size: clamp(27px, 4vw, 43px); /* Scale headings responsively. */
+    font-weight: 950; /* Make headings very bold. */
+    letter-spacing: -1.5px; /* Tighten large heading text. */
+    margin: 8px 0 0; /* Add a small gap above the heading. */
+} /* Finish the section heading rule. */
+
+.accent-dot { /* Highlight the decorative dot after headings. */
+    color: #8bd600; /* Use a darker version of the brand accent. */
+} /* Finish the decorative dot rule. */
+
+.product-count { /* Style the product count on the homepage. */
+    color: var(--muted); /* Use muted text for secondary information. */
+    font-size: 11px; /* Keep the count small. */
+    font-weight: 800; /* Make the count easy to scan. */
+    letter-spacing: 1px; /* Spread the uppercase count. */
+} /* Finish the product count rule. */
+
+.category-card { /* Create the large category image cards. */
+    min-height: 215px; /* Give each category a useful image area. */
+    display: flex; /* Position its label using Flexbox. */
+    align-items: end; /* Place the category label at the bottom. */
+    padding: 22px; /* Keep text away from card edges. */
+    background-position: center; /* Center the category photo. */
+    background-size: cover; /* Fill the card with the photo. */
+    position: relative; /* Allow overlay effects to be positioned inside. */
+    isolation: isolate; /* Keep the overlay behind the card label. */
+    overflow: hidden; /* Hide image overflow. */
+} /* Finish the category card rule. */
+
+.category-card:before { /* Add a dark gradient behind category labels. */
+    content: ""; /* Create the decorative overlay element. */
+    position: absolute; /* Cover the category card. */
+    inset: 0; /* Stretch the overlay to every card edge. */
+    background: linear-gradient(transparent, #0009); /* Darken the lower part of the photo. */
+    z-index: -1; /* Keep the overlay behind the label. */
+} /* Finish the category overlay rule. */
+
+.category-card span { /* Style labels inside category cards. */
+    color: #fff; /* Use white text over the photo. */
+    font-size: 15px; /* Make category labels prominent. */
+    font-weight: 900; /* Make category labels bold. */
+    letter-spacing: 1px; /* Spread category letters. */
+} /* Finish category label rule. */
+
+.category-card-hoodies { /* Set the hoodie category background photo. */
+    background-image: url('https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=850&q=85'); /* Use the hoodie image from Assignment 3. */
+} /* Finish hoodie category rule. */
+
+.category-card-tees { /* Set the T-shirt category background photo. */
+    background-image: url('https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=850&q=85'); /* Use the vintage T-shirt image from Assignment 3. */
+} /* Finish T-shirt category rule. */
+
+.category-card-jackets { /* Set the jacket category background photo. */
+    background-image: url('https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=850&q=85'); /* Use the jacket image from Assignment 3. */
+} /* Finish jacket category rule. */
+
+.product-card { /* Style each product card in the collection. */
+    height: 100%; /* Make cards in one row equal in height. */
+    overflow: hidden; /* Keep images inside the rounded card. */
+    border: 1px solid #e5e7eb; /* Add a subtle card edge. */
+    border-radius: 8px; /* Round card corners slightly. */
+    background: white; /* Keep card backgrounds white. */
+    transition: transform .25s ease; /* Animate the hover movement. */
+} /* Finish product card rule. */
+
+.product-card:hover { /* Add a small lift when a product card is hovered. */
+    transform: translateY(-4px); /* Move the card upward slightly. */
+} /* Finish product hover rule. */
+
+.product-card-image-link { /* Make the product image fill its link area. */
+    display: block; /* Let the image link use the full card width. */
+    overflow: hidden; /* Hide any image zoom outside the frame. */
+} /* Finish the image link rule. */
+
+.product-card img { /* Set a consistent size for product list images. */
+    display: block; /* Remove the small inline image gap. */
+    width: 100%; /* Fill the card width. */
+    height: 245px; /* Keep product cards visually consistent. */
+    object-fit: cover; /* Crop images without stretching them. */
+    object-position: center; /* Keep the center of each image visible. */
+    transition: transform .3s ease; /* Animate the image zoom on hover. */
+} /* Finish product image rule. */
+
+.product-card:hover img { /* Add a subtle image zoom on card hover. */
+    transform: scale(1.04); /* Enlarge the image slightly. */
+} /* Finish product image hover rule. */
+
+.product-card-details { /* Space the product name and price inside the card. */
+    padding: 14px; /* Keep text away from card edges. */
+} /* Finish product details spacing. */
+
+.product-card-label { /* Style the small label above product names. */
+    display: block; /* Place the label on a separate line. */
+    color: #858a80; /* Use muted grey-green text. */
+    font-size: 9px; /* Keep the label small. */
+    letter-spacing: 1px; /* Spread the uppercase letters. */
+    margin-bottom: 8px; /* Add a gap before the product name. */
+} /* Finish product label rule. */
+
+.product-card-name { /* Style product names as readable clickable links. */
+    display: block; /* Put the name on its own line. */
+    color: #101110; /* Use dark text for readable product names. */
+    font-size: 15px; /* Set a comfortable name size. */
+    font-weight: 800; /* Make product names bold. */
+    line-height: 1.4; /* Keep wrapped names easy to read. */
+    min-height: 42px; /* Align prices when product names use two lines. */
+} /* Finish product name rule. */
+
+.product-card-name:hover { /* Highlight a product name when hovered. */
+    color: #6eaa09; /* Use the darker green accent on hover. */
+} /* Finish product name hover rule. */
+
+.product-card-price { /* Style the product price. */
+    color: #101110; /* Use the main text color. */
+    font-size: 16px; /* Make the price easy to notice. */
+    font-weight: 900; /* Make the price bold. */
+    margin: 8px 0; /* Add vertical spacing around the price. */
+} /* Finish product price rule. */
+
+.product-card-description { /* Style the short product description on each card. */
+    color: var(--muted); /* Use muted text for a secondary detail. */
+    min-height: 38px; /* Keep card buttons aligned. */
+    font-size: 12px; /* Keep the description compact. */
+    line-height: 1.5; /* Make small text easier to read. */
+} /* Finish product description rule. */
+
+.add-to-cart-button { /* Style the add-to-cart action on product cards. */
+    width: 100%; /* Fill the available card width. */
+    padding: 11px 6px; /* Give the button a useful click area. */
+    border: 1px solid #121212; /* Add a dark border. */
+    background: #121212; /* Use a dark button background. */
+    color: white; /* Use white button text. */
+    font-size: 10px; /* Use compact uppercase text. */
+    font-weight: 900; /* Make the button label bold. */
+    letter-spacing: 1px; /* Spread button letters. */
+} /* Finish add-to-cart button rule. */
+
+.add-to-cart-button:hover { /* Highlight the product button on hover. */
+    background: var(--lime); /* Change the button to lime green. */
+    border-color: var(--lime); /* Match the border to the new background. */
+    color: #101110; /* Make the label dark for contrast. */
+} /* Finish add-to-cart hover rule. */
+
+.promotional-banner { /* Style the dark promotional section near the footer. */
+    margin-top: 65px; /* Separate the banner from the product section. */
+    background: #151715; /* Use a dark background. */
+    color: white; /* Use white text. */
+    padding: 85px 0; /* Give the banner vertical space. */
+    text-align: center; /* Center the banner message. */
+} /* Finish promotional banner rule. */
+
+.promotional-banner h2 { /* Style the promotional banner heading. */
+    font-size: clamp(32px, 5vw, 64px); /* Scale the heading by screen size. */
+    font-weight: 950; /* Make the heading very bold. */
+    line-height: 1.08; /* Keep heading lines compact. */
+    margin: 16px 0; /* Add space around the heading. */
+} /* Finish promotional heading rule. */
+
+.footer { /* Style the shared dark footer. */
+    background: #080908; /* Use near-black for the footer background. */
+    color: #aaa; /* Use soft grey for footer text. */
+    padding: 50px 0 0; /* Add space above footer content. */
+} /* Finish footer rule. */
+
+.footer p { /* Style footer paragraphs. */
+    max-width: 350px; /* Keep footer paragraphs readable. */
+    font-size: 13px; /* Use a small footer text size. */
+    line-height: 1.8; /* Add comfortable line spacing. */
+} /* Finish footer paragraph rule. */
+
+.footer h3 { /* Style footer column headings. */
+    color: var(--lime); /* Use the bright accent color. */
+    font-size: 12px; /* Keep footer headings compact. */
+    font-weight: 900; /* Make footer headings bold. */
+    letter-spacing: 2px; /* Spread uppercase letters. */
+    margin-bottom: 18px; /* Separate heading from its links. */
+} /* Finish footer heading rule. */
+
+.footer a:not(:has(img)) { /* Style text links inside the footer. */
+    display: block; /* Put footer links on separate lines. */
+    color: inherit; /* Keep the default soft footer text color. */
+    font-size: 13px; /* Set a readable link size. */
+    margin-bottom: 11px; /* Separate footer links vertically. */
+} /* Finish footer link rule. */
+
+.footer a:hover { /* Highlight footer links during hover. */
+    color: var(--lime); /* Use the bright accent color. */
+} /* Finish footer link hover rule. */
+
+.footer-bottom-bar { /* Style the bottom copyright row. */
+    display: flex; /* Place copyright and slogan beside each other. */
+    justify-content: space-between; /* Push the two items apart. */
+    gap: 12px; /* Add separation if text wraps. */
+    border-top: 1px solid #333; /* Add a subtle divider. */
+    margin-top: 40px; /* Separate copyright from footer columns. */
+    padding: 22px 0; /* Add vertical space around the text. */
+    font-size: 10px; /* Keep copyright text compact. */
+    letter-spacing: 1px; /* Spread uppercase letters. */
+} /* Finish copyright row rule. */
+
+.product-detail-page { /* Add space around the product detail page. */
+    padding-top: 30px; /* Separate the page content from the header. */
+    padding-bottom: 20px; /* Add room before the footer. */
+} /* Finish product detail page rule. */
+
+.product-breadcrumb { /* Style the small breadcrumb above the product. */
+    color: #858585; /* Use muted grey text. */
+    font-size: 10px; /* Keep the breadcrumb compact. */
+    font-weight: 800; /* Make breadcrumb text easy to scan. */
+    letter-spacing: 1px; /* Spread breadcrumb letters. */
+    margin-bottom: 30px; /* Separate it from product details. */
+} /* Finish breadcrumb rule. */
+
+.product-breadcrumb a { /* Highlight the home link in the breadcrumb. */
+    color: #222; /* Use a darker color for the clickable part. */
+} /* Finish breadcrumb link rule. */
+
+.product-image-panel { /* Set the product detail image background. */
+    background: #f3f3f3; /* Use a soft grey behind the image. */
+} /* Finish detail image panel rule. */
+
+.product-image-panel img { /* Size the product detail image. */
+    display: block; /* Remove inline image spacing. */
+    width: 100%; /* Fill the column width. */
+    aspect-ratio: 4 / 4.7; /* Keep a consistent portrait ratio. */
+    object-fit: cover; /* Crop without stretching the photo. */
+} /* Finish detail image rule. */
+
+.product-details { /* Add space around the text beside the detail image. */
+    padding: 20px 0; /* Add vertical breathing room. */
+} /* Finish product details rule. */
+
+.product-details h1 { /* Style the selected product name. */
+    font-size: clamp(37px, 4.5vw, 62px); /* Scale name size for the viewport. */
+    font-weight: 950; /* Make the product name bold. */
+    line-height: 1.04; /* Keep wrapped heading lines close together. */
+    letter-spacing: -2px; /* Tighten large heading letters. */
+    margin: 15px 0; /* Add space around the heading. */
+} /* Finish product name heading rule. */
+
+.product-details-price { /* Style the product detail price. */
+    font-size: 28px; /* Make the price prominent. */
+    font-weight: 900; /* Make the price bold. */
+    margin: 20px 0; /* Add space around the price. */
+} /* Finish detail price rule. */
+
+.product-condition { /* Style the condition label. */
+    color: #6d9f0a; /* Use a green text color. */
+    font-size: 11px; /* Keep the condition label compact. */
+    font-weight: 900; /* Make the label bold. */
+    letter-spacing: 1px; /* Spread its uppercase letters. */
+    margin-bottom: 25px; /* Add space before the description. */
+} /* Finish condition rule. */
+
+.product-details p, .product-highlights p { /* Style product descriptions and highlights. */
+    color: #666; /* Use muted grey paragraph text. */
+    font-size: 14px; /* Set a readable paragraph size. */
+    line-height: 1.9; /* Add comfortable line spacing. */
+} /* Finish description text rule. */
+
+.product-specifications { /* Add a separated box for product specifications. */
+    border-top: 1px solid #ddd; /* Add a line above the specifications. */
+    border-bottom: 1px solid #ddd; /* Add a line below the specifications. */
+    margin: 28px 0; /* Separate specifications from nearby content. */
+    padding: 17px 0; /* Add inner vertical space. */
+} /* Finish specification box rule. */
+
+.product-specifications div { /* Arrange each specification name and value. */
+    display: flex; /* Put the label and value on one row. */
+    justify-content: space-between; /* Push label and value to opposite sides. */
+    gap: 10px; /* Keep the two values from touching. */
+    margin: 12px 0; /* Separate specification rows. */
+    font-size: 12px; /* Keep specification text compact. */
+} /* Finish specification row rule. */
+
+.product-specifications strong { /* Style the specification labels. */
+    letter-spacing: 1px; /* Spread uppercase letters. */
+} /* Finish specification label rule. */
+
+.product-specifications span { /* Style the specification values. */
+    color: #777; /* Use muted grey. */
+    text-align: right; /* Align values to the right. */
+} /* Finish specification value rule. */
+
+.product-quantity-label { /* Style the quantity field label. */
+    display: block; /* Put the label above the input. */
+    font-size: 11px; /* Keep label compact. */
+    font-weight: 900; /* Make label bold. */
+    letter-spacing: 1px; /* Spread uppercase letters. */
+    margin-bottom: 10px; /* Add space before the input. */
+} /* Finish quantity label rule. */
+
+.product-quantity-input { /* Style the product detail quantity input. */
+    width: 85px; /* Keep the input compact. */
+    padding: 12px; /* Give the number field inner spacing. */
+    border: 1px solid #bbb; /* Add a visible border. */
+    border-radius: 0; /* Keep square corners. */
+} /* Finish quantity input rule. */
+
+.product-add-to-cart { /* Make the detail page add button fill its column. */
+    display: block; /* Put the button on its own line. */
+    width: 100%; /* Fill the available column width. */
+    margin-top: 20px; /* Separate the button from the quantity field. */
+} /* Finish detail add button rule. */
+
+.shipping-information { /* Style the delivery information under the button. */
+    color: #666; /* Use muted text. */
+    font-size: 12px; /* Keep delivery notes compact. */
+    line-height: 2; /* Spread the two notes vertically. */
+    margin-top: 25px; /* Add space above the notes. */
+} /* Finish delivery information rule. */
+
+.product-highlights { /* Set spacing for the product highlights section. */
+    max-width: 750px; /* Limit line length for readability. */
+    padding: 65px 0; /* Add vertical separation. */
+} /* Finish product highlights rule. */
+
+.product-back-link { /* Style the link back to all products. */
+    display: inline-block; /* Let the link use margin and padding. */
+    font-size: 12px; /* Keep the link compact. */
+    font-weight: 900; /* Make the link bold. */
+    letter-spacing: 1px; /* Spread uppercase letters. */
+    margin-top: 15px; /* Separate the link from the paragraph. */
+} /* Finish back link rule. */
+
+.shopping-cart-page { /* Set spacing around the cart and checkout. */
+    padding-top: 55px; /* Add space below the site header. */
+    padding-bottom: 70px; /* Add space before the footer. */
+} /* Finish shopping cart page rule. */
+
+.shopping-cart-title { /* Style the cart page heading. */
+    font-size: clamp(28px, 4vw, 44px); /* Scale the heading on different screens. */
+    font-weight: 900; /* Make the heading bold. */
+    margin-bottom: 30px; /* Separate it from the cart contents. */
+} /* Finish cart title rule. */
+
+.shopping-cart-item { /* Arrange each cart product into one row. */
+    display: flex; /* Place image, details, and subtotal side by side. */
+    align-items: center; /* Vertically center row contents. */
+    gap: 20px; /* Add space between cart columns. */
+    padding: 18px 0; /* Add vertical space inside the row. */
+    border-bottom: 1px solid #ddd; /* Separate cart products with a line. */
+} /* Finish cart row rule. */
+
+.shopping-cart-item img { /* Set a consistent cart thumbnail size. */
+    width: 105px; /* Set the thumbnail width. */
+    height: 120px; /* Set the thumbnail height. */
+    object-fit: cover; /* Crop the image without stretching it. */
+} /* Finish cart thumbnail rule. */
+
+.shopping-cart-item-details { /* Let product details use remaining row space. */
+    flex: 1; /* Expand details between image and subtotal. */
+} /* Finish cart details rule. */
+
+.shopping-cart-item-details h3 { /* Style the cart product name. */
+    font-size: 18px; /* Set a medium heading size. */
+    font-weight: 800; /* Make the name bold. */
+    margin-bottom: 8px; /* Separate the name from the price. */
+} /* Finish cart product name rule. */
+
+.shopping-cart-item-details p { /* Style the cart product price. */
+    margin-bottom: 8px; /* Add space before the quantity field. */
+} /* Finish cart price rule. */
+
+.cart-quantity-input { /* Style the cart quantity control. */
+    width: 65px; /* Keep the quantity field compact. */
+    padding: 5px; /* Add inner space around the number. */
+    margin-left: 5px; /* Separate it from the Quantity label. */
+} /* Finish cart quantity rule. */
+
+.cart-remove-button { /* Style the remove-from-cart action. */
+    border: 0; /* Remove the normal button border. */
+    background: transparent; /* Keep the row background visible. */
+    color: #a00; /* Use red to distinguish the remove action. */
+    text-decoration: underline; /* Make it look like a text action. */
+    margin-left: 12px; /* Separate it from the quantity field. */
+    font-size: 13px; /* Keep the action compact. */
+} /* Finish remove button rule. */
+
+.shopping-cart-total { /* Align the running cart total to the right. */
+    text-align: right; /* Keep the total at the right edge. */
+    font-size: 23px; /* Make the total easy to see. */
+    font-weight: 900; /* Make the amount bold. */
+    margin: 25px 0 45px; /* Separate the total from cart and checkout. */
+} /* Finish cart total rule. */
+
+.checkout-section { /* Limit checkout form width for readability. */
+    max-width: 750px; /* Prevent fields becoming too wide. */
+} /* Finish checkout section rule. */
+
+.checkout-section h2 { /* Style the checkout heading. */
+    font-weight: 900; /* Make the heading bold. */
+    margin-bottom: 12px; /* Add a gap below the heading. */
+} /* Finish checkout heading rule. */
+
+.checkout-section label, .auth-card label { /* Style labels above form fields. */
+    display: block; /* Put each label on a separate line. */
+    margin: 14px 0 6px; /* Separate labels from nearby fields. */
+    font-weight: 700; /* Make labels easy to identify. */
+    font-size: 13px; /* Keep form labels compact. */
+} /* Finish form label rule. */
+
+.checkout-submit-button { /* Separate the place order button from form fields. */
+    margin-top: 22px; /* Add space above the order button. */
+} /* Finish checkout button rule. */
+
+.form-error { /* Style small validation messages. */
+    display: block; /* Put each message below its input. */
+    color: #b42318; /* Use red to indicate invalid input. */
+    margin-top: 5px; /* Add a small gap above the message. */
+    font-size: 12px; /* Keep the message compact. */
+} /* Finish form error rule. */
+
+.status-message { /* Style general API and form feedback. */
+    margin: 14px 0; /* Separate feedback from surrounding content. */
+    color: var(--muted); /* Use muted text by default. */
+    font-size: 13px; /* Set readable feedback text. */
+    line-height: 1.6; /* Improve multi-line message readability. */
+} /* Finish status message rule. */
+
+.status-message.error { /* Highlight API or form errors. */
+    color: #b42318; /* Use a clear red error color. */
+} /* Finish error status rule. */
+
+.status-message.success { /* Highlight successful login or order messages. */
+    color: #267326; /* Use a green success color. */
+} /* Finish success status rule. */
+
+.auth-page { /* Center the login and registration card. */
+    display: flex; /* Use Flexbox to center the form card. */
+    justify-content: center; /* Center the card horizontally. */
+    padding-top: 65px; /* Add space below the navigation bar. */
+    padding-bottom: 75px; /* Add space above the footer. */
+} /* Finish authentication page rule. */
+
+.auth-card { /* Give login and registration forms a simple card layout. */
+    width: 100%; /* Let the card use available width on phones. */
+    max-width: 520px; /* Stop the card from becoming too wide. */
+    padding: 35px; /* Add space inside the card. */
+    border: 1px solid #e5e7eb; /* Add a subtle card border. */
+    background: white; /* Keep the card background white. */
+    box-shadow: 0 12px 35px #0000000b; /* Add a very light shadow. */
+} /* Finish authentication card rule. */
+
+.auth-card h1 { /* Style login and registration headings. */
+    font-size: clamp(30px, 5vw, 43px); /* Scale heading text by screen size. */
+    font-weight: 950; /* Make the heading bold. */
+    letter-spacing: -1px; /* Tighten heading letters. */
+    margin: 12px 0; /* Add vertical space around the heading. */
+} /* Finish authentication heading rule. */
+
+.auth-card p { /* Style the short explanation above the form. */
+    color: var(--muted); /* Use muted grey text. */
+    font-size: 14px; /* Keep the paragraph readable. */
+    line-height: 1.7; /* Add comfortable line spacing. */
+} /* Finish authentication paragraph rule. */
+
+.auth-card .form-control { /* Set consistent input sizes inside account forms. */
+    padding: 12px; /* Make input fields comfortable to use. */
+    border-radius: 0; /* Keep square corners to match the store style. */
+} /* Finish authentication input rule. */
+
+.auth-card .button-lime { /* Separate the account action button from the fields. */
+    margin-top: 22px; /* Add space above the button. */
+} /* Finish authentication button rule. */
+
+.auth-switch { /* Style the link between login and register pages. */
+    margin-top: 22px; /* Separate the link from the form. */
+    font-size: 13px; /* Keep the text compact. */
+} /* Finish account switch rule. */
+
+.auth-switch a { /* Highlight the login/register switch link. */
+    color: #5f9100; /* Use a dark green for readable contrast. */
+    font-weight: 800; /* Make the link bold. */
+    text-decoration: underline; /* Make it clearly recognizable as a link. */
+} /* Finish account switch link. */
+
+.field-help { /* Style the small password guidance text. */
+    display: block; /* Put guidance on its own line. */
+    color: var(--muted); /* Use muted text. */
+    margin-top: 7px; /* Separate it from the password field. */
+    font-size: 11px; /* Keep guidance smaller than labels. */
+} /* Finish field help rule. */
+
+@media (max-width: 767px) { /* Apply responsive layout changes on phone and small tablet widths. */
+    .navbar > .container { /* Allow header items to move to multiple rows. */
+        flex-wrap: wrap; /* Wrap the brand and menu icon. */
+    } /* Finish small-screen navbar container. */
+    .nav-toggle-button { /* Show the mobile menu icon. */
+        display: block; /* Make the label visible. */
+        color: var(--lime); /* Use the lime accent color. */
+        font-size: 25px; /* Make the icon easy to tap. */
+        cursor: pointer; /* Show pointer behavior. */
+    } /* Finish mobile menu icon. */
+    .navigation-links { /* Hide and stack navigation links until the menu is opened. */
+        display: none; /* Hide the links by default on phones. */
+        width: 100%; /* Let the open menu fill the header. */
+        flex-direction: column; /* Stack links vertically. */
+        align-items: flex-start; /* Align links to the left. */
+        gap: 0; /* Use padding instead of flex gaps. */
+        padding: 10px 0 18px; /* Add vertical space inside the open menu. */
+    } /* Finish mobile navigation links. */
+    .nav-checkbox:checked ~ .navigation-links { /* Show links when the menu checkbox is selected. */
+        display: flex; /* Display the mobile menu. */
+    } /* Finish mobile menu open rule. */
+    .navigation-links a { /* Make mobile menu links easy to tap. */
+        padding: 12px 0; /* Add vertical touch space. */
+    } /* Finish mobile navigation link rule. */
+    .hero-layout { /* Stack hero image under hero text. */
+        grid-template-columns: 1fr; /* Change the hero to one column. */
+    } /* Finish mobile hero layout. */
+    .hero-content { /* Adjust hero text padding on small screens. */
+        padding: 55px 0 35px; /* Keep the text away from the screen edges. */
+    } /* Finish mobile hero content. */
+    .hero-image { /* Set a useful mobile hero image height. */
+        min-height: 270px; /* Keep the image visible after text. */
+    } /* Finish mobile hero image. */
+    .hero h1 { /* Reduce the tight spacing of the large mobile heading. */
+        letter-spacing: -2px; /* Keep the text from feeling too cramped. */
+    } /* Finish mobile hero heading. */
+    .content-section { /* Reduce section padding on smaller screens. */
+        padding-top: 48px; /* Reduce space above the section. */
+        padding-bottom: 25px; /* Reduce space below the section. */
+    } /* Finish mobile content section. */
+    .category-card { /* Reduce category card height on small screens. */
+        min-height: 170px; /* Keep the cards compact. */
+    } /* Finish mobile category card. */
+    .category-card span { /* Reduce category label size on mobile. */
+        font-size: 11px; /* Keep long labels inside the cards. */
+    } /* Finish mobile category labels. */
+    .product-card img { /* Reduce product image height on small screens. */
+        height: 190px; /* Keep the two-column grid balanced. */
+    } /* Finish mobile product images. */
+    .product-card-details { /* Reduce card inner spacing on small screens. */
+        padding: 10px; /* Keep card content inside narrow columns. */
+    } /* Finish mobile card details. */
+    .product-card-name { /* Reduce product name size on mobile. */
+        font-size: 13px; /* Keep names readable without overflowing. */
+    } /* Finish mobile product names. */
+    .product-card-description { /* Hide long descriptions on very narrow product cards. */
+        display: none; /* Keep the mobile cards compact. */
+    } /* Finish mobile product description. */
+    .product-card-price { /* Reduce the price size on mobile. */
+        font-size: 14px; /* Fit price text inside the card. */
+    } /* Finish mobile product price. */
+    .add-to-cart-button { /* Reduce add button text on mobile. */
+        font-size: 9px; /* Keep the label on one line. */
+    } /* Finish mobile add button. */
+    .content-section-header { /* Stack section title and count on narrow screens. */
+        align-items: flex-start; /* Align the items at the start. */
+        flex-direction: column; /* Put the count under the heading. */
+    } /* Finish mobile section heading. */
+    .footer-bottom-bar { /* Stack footer copyright and slogan on small screens. */
+        flex-direction: column; /* Put footer text on separate lines. */
+    } /* Finish mobile footer line. */
+    .shopping-cart-item { /* Let cart rows wrap on narrow screens. */
+        align-items: flex-start; /* Align item details at the top. */
+        flex-wrap: wrap; /* Move the subtotal below details if required. */
+    } /* Finish mobile cart row. */
+    .shopping-cart-item img { /* Reduce cart thumbnail size on phones. */
+        width: 82px; /* Set a smaller image width. */
+        height: 98px; /* Set a smaller image height. */
+    } /* Finish mobile cart thumbnail. */
+    .shopping-cart-item > strong { /* Put cart subtotal on its own line. */
+        width: 100%; /* Let the subtotal use the row width. */
+        text-align: right; /* Align the subtotal to the right. */
+    } /* Finish mobile cart subtotal. */
+    .auth-card { /* Reduce login card padding on phones. */
+        padding: 24px; /* Keep the form inside the screen. */
+    } /* Finish mobile account card. */
+} /* Finish the small-screen media query. */
+
+@media (min-width: 768px) and (max-width: 991px) { /* Adjust spacing on medium tablet screens. */
+    .navigation-links { /* Reduce space between tablet navigation links. */
+        gap: 13px; /* Fit all links into the tablet header. */
+        font-size: 10px; /* Slightly reduce the link text size. */
+    } /* Finish tablet navigation. */
+    .hero-layout { /* Reduce tablet hero height. */
+        min-height: 410px; /* Keep the hero proportionate on tablets. */
+    } /* Finish tablet hero layout. */
+} /* Finish the tablet media query. */

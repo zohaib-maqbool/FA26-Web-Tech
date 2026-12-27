@@ -1,0 +1,80 @@
+<!DOCTYPE html> <!-- Tell the browser to use modern HTML5 rules. -->
+<html lang="en"> <!-- Mark the page language as English. -->
+<head> <!-- Store page settings and linked styles. -->
+    <meta charset="UTF-8"> <!-- Support normal text characters. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Make the layout responsive on phones. -->
+    <title>Savy Thrift | Thrift Smart. Dress Different.</title> <!-- Set the browser tab title. -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"> <!-- Load Bootstrap grid and helpers used in Assignment 3. -->
+    <link rel="stylesheet" href="style.css"> <!-- Load the website's own styles. -->
+</head> <!-- Finish the page settings. -->
+<body> <!-- Start the visible website. -->
+    <div class="announcement-bar">PRE-LOVED STYLE. FRESH FINDS. EVERY DAY.</div> <!-- Show the store announcement strip. -->
+    <header class="site-header"> <!-- Start the shared site header. -->
+        <nav class="navbar navbar-expand-md"> <!-- Use a Bootstrap navbar container. -->
+            <div class="container"> <!-- Keep header content aligned with the page. -->
+                <a class="navbar-brand" href="index.html">SAVY THRIFT<span>.</span></a> <!-- Show the Savy Thrift brand. -->
+                <input type="checkbox" id="nav-toggle" class="nav-checkbox"> <!-- Control the small-screen navigation menu. -->
+                <label for="nav-toggle" class="nav-toggle-button" aria-label="Toggle navigation">☰</label> <!-- Display the mobile menu icon. -->
+                <div class="navigation-links"> <!-- Group all navigation links together. -->
+                    <a class="active" href="index.html">Home</a> <!-- Link to the homepage. -->
+                    <a href="#collection">Shop All</a> <!-- Jump to the product collection. -->
+                    <a href="#categories">Categories</a> <!-- Jump to the category section. -->
+                    <a href="cart.html">Cart <small id="cart-count">0</small></a> <!-- Show the cart count and open the cart. -->
+                    <a id="account-link" href="login.html">LOGIN / REGISTER</a> <!-- This link is updated by auth.js after login. -->
+                </div> <!-- Finish the navigation links. -->
+            </div> <!-- Finish the aligned header container. -->
+        </nav> <!-- Finish the navbar. -->
+    </header> <!-- Finish the site header. -->
+    <main> <!-- Start the main homepage content. -->
+        <section class="hero"> <!-- Show the large homepage introduction. -->
+            <div class="container hero-layout"> <!-- Arrange hero text and image in two columns. -->
+                <div class="hero-content"> <!-- Keep the hero headline and button together. -->
+                    <span class="section-label">CURATED SECONDHAND FASHION</span> <!-- Label the type of products sold. -->
+                    <h1>OLD CLOTHES.<br><em>NEW ENERGY.</em></h1> <!-- Display the main store message. -->
+                    <p>One-of-a-kind pieces, timeless streetwear and everyday essentials. Give great style another life.</p> <!-- Explain the store concept. -->
+                    <a class="btn button-lime" href="#collection">EXPLORE THE DROP ↗</a> <!-- Move shoppers to the product list. -->
+                </div> <!-- Finish hero text. -->
+                <div class="hero-image" role="img" aria-label="Vintage streetwear fashion"></div> <!-- Show the fashion hero background image. -->
+            </div> <!-- Finish the hero layout. -->
+        </section> <!-- Finish the hero section. -->
+        <section class="store-benefits"> <!-- Show the store's main benefits. -->
+            <div class="container d-flex flex-wrap justify-content-center gap-3 gap-md-5"> <!-- Center and wrap benefit labels. -->
+                <span>✦ Curated Finds</span><span>✦ Affordable Style</span><span>✦ Sustainable Fashion</span><span>✦ Nationwide Delivery</span> <!-- List the store benefits. -->
+            </div> <!-- Finish the benefits row. -->
+        </section> <!-- Finish the benefits section. -->
+        <section class="content-section container" id="categories"> <!-- Start the shop-by-style section. -->
+            <div class="content-section-header"> <!-- Arrange the category title and subtitle. -->
+                <div><span class="section-label">FIND YOUR VIBE</span><h2>SHOP BY STYLE<span class="accent-dot">.</span></h2></div> <!-- Show the category heading. -->
+            </div> <!-- Finish the category heading. -->
+            <div class="row g-3"> <!-- Create a responsive Bootstrap row. -->
+                <div class="col-6 col-md-4"><a class="category-card category-card-hoodies" href="#collection"><span>HOODIES &amp; SWEATS ↗</span></a></div> <!-- Link to the hoodie collection. -->
+                <div class="col-6 col-md-4"><a class="category-card category-card-tees" href="#collection"><span>VINTAGE TEES ↗</span></a></div> <!-- Link to the T-shirt collection. -->
+                <div class="col-12 col-md-4"><a class="category-card category-card-jackets" href="#collection"><span>JACKETS &amp; LAYERS ↗</span></a></div> <!-- Link to the jacket collection. -->
+            </div> <!-- Finish the category row. -->
+        </section> <!-- Finish the category section. -->
+        <section class="content-section container" id="collection"> <!-- Start the database-powered product collection. -->
+            <div class="content-section-header"> <!-- Arrange the collection heading and product count. -->
+                <div><span class="section-label">HANDPICKED FOR YOU</span><h2>THE LATEST DROP<span class="accent-dot">.</span></h2></div> <!-- Show the collection title. -->
+                <span class="product-count" id="product-count">LOADING PRODUCTS...</span> <!-- JavaScript updates the number of products. -->
+            </div> <!-- Finish the collection heading. -->
+            <p id="product-message" class="status-message" aria-live="polite">Loading products from the database...</p> <!-- Show loading and API error messages. -->
+            <div class="row g-3 g-lg-4" id="product-list"></div> <!-- JavaScript inserts products returned by the API. -->
+        </section> <!-- Finish the collection section. -->
+        <section class="promotional-banner"> <!-- Show the closing promotional section. -->
+            <div class="container"><span class="section-label">MORE THAN JUST FASHION</span><h2>GOOD STYLE DESERVES<br><em>A SECOND CHANCE.</em></h2><a class="btn button-lime" href="#collection">SHOP THE COLLECTION ↗</a></div> <!-- Display the promotional message and link. -->
+        </section> <!-- Finish the promotional section. -->
+    </main> <!-- Finish the main homepage content. -->
+    <footer class="footer"> <!-- Start the shared footer. -->
+        <div class="container"> <!-- Align footer content with the page. -->
+            <div class="row gy-4"> <!-- Create responsive footer columns. -->
+                <div class="col-md-5"><a class="footer-logo-text" href="index.html">SAVY THRIFT.</a><p>Thoughtfully curated thrift fashion for people who dress differently.</p></div> <!-- Show brand information. -->
+                <div class="col-6 col-md-3"><h3>EXPLORE</h3><a href="index.html">Home</a><a href="#collection">Shop All</a><a href="cart.html">Shopping Cart</a></div> <!-- Show store navigation links. -->
+                <div class="col-6 col-md-4"><h3>GET IN TOUCH</h3><p>Pakistan · Nationwide delivery</p><p>Fresh drops. Better fits. Less waste.</p></div> <!-- Show general store information. -->
+            </div> <!-- Finish the footer columns. -->
+            <div class="footer-bottom-bar">© 2026 SAVY THRIFT. ALL RIGHTS RESERVED.<span>THRIFT SMART. DRESS DIFFERENT.</span></div> <!-- Show the copyright footer line. -->
+        </div> <!-- Finish the footer container. -->
+    </footer> <!-- Finish the footer. -->
+    <script src="js/store.js"></script> <!-- Load product, detail, cart, and order functionality. -->
+    <script src="js/auth.js"></script> <!-- Load the shared login and logout navigation behavior. -->
+</body> <!-- Finish the visible website. -->
+</html> <!-- Finish the HTML document. -->
