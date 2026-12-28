@@ -1,5 +1,7 @@
-const router = require('express').Router();
-const orders = require('../controllers/orderController');
-const requireAuth = require('../middleware/authMiddleware');
-router.post('/', requireAuth, orders.create);
+const express = require("express");
+const authenticateToken = require("../middleware/authMiddleware");
+const orderController = require("../controllers/orderController");
+const router = express.Router();
+router.use(authenticateToken);
+router.post("/", orderController.createOrder);
 module.exports = router;
