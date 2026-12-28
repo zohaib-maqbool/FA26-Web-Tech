@@ -1,6 +1,5 @@
 const Product = require('../models/Product');
 const Order = require('../models/Order');
-// Create an order using database prices and the authenticated user's ID.
 exports.create = async (req, res) => {
   const { items, shippingAddress } = req.body;
   if (!Array.isArray(items) || items.length === 0) return res.status(400).json({ message: 'Your cart is empty.' });
