@@ -1,13 +1,16 @@
-const jwt = require('jsonwebtoken');
-// Verify the bearer token before allowing access to protected API routes.
-module.exports = (req, res, next) => {
-  const header = req.headers.authorization || '';
-  const token = header.startsWith('Bearer ') ? header.slice(7) : null;
-  if (!token) return res.status(401).json({ message: 'Please log in first.' });
-  try {
-    req.user = jwt.verify(token, process.env.JWT_SECRET);
-    next();
-  } catch (error) {
-    return res.status(401).json({ message: 'Invalid or expired login token.' });
-  }
-};
+const jwt = require("jsonwebtoken");
+function authenticateToken(req, res, next) {
+    const authorizationHeader = req.headers.authorization;
+    if (!authorizationHeader || !authorizationHeader.startsWith("Bearer ")) {
+        return res.status(401).json({ message: "Please log in before placing an order." });
+    }
+    const token = authorizationHeader.split(" ")[1];
+    try {
+        const decodedToken = jwt.verify(token, process.env.JWT_SECRET);
+        req.user = { id: decodedToken.userId };
+        next();
+    } catch (error) {
+        return res.status(401).json({ message: "Your login session is invalid or has expired." });
+    }
+}
+module.exports = authenticateToken;
