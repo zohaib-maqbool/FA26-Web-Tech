@@ -1,6 +1,5 @@
 const mongoose = require("mongoose");
 const Product = require("../models/Product");
-
 async function getAllProducts(req, res) {
     try {
         const products = await Product.find().sort({ legacyId: 1 });
@@ -9,7 +8,6 @@ async function getAllProducts(req, res) {
         return res.status(500).json({ message: "Could not load products." });
     }
 }
-
 async function getProductById(req, res) {
     try {
         const requestedId = req.params.id;
@@ -27,5 +25,4 @@ async function getProductById(req, res) {
         return res.status(500).json({ message: "Could not load this product." });
     }
 }
-
 module.exports = { getAllProducts, getProductById };
