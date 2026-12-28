@@ -1,11 +1,9 @@
-const mongoose = require('mongoose');
-// Define the fields stored for each product in MongoDB.
+const mongoose = require("mongoose");
 const productSchema = new mongoose.Schema({
-  name: { type: String, required: true, trim: true },
-  description: { type: String, required: true },
-  price: { type: Number, required: true, min: 0 },
-  image: { type: String, default: '' },
-  category: { type: String, default: 'Thrift' },
-  stock: { type: Number, default: 20, min: 0 }
+    legacyId: { type: Number, required: true, unique: true },
+    name: { type: String, required: true, trim: true },
+    price: { type: Number, required: true, min: 0 },
+    image: { type: String, required: true, trim: true },
+    description: { type: String, required: true, trim: true }
 }, { timestamps: true });
-module.exports = mongoose.model('Product', productSchema);
+module.exports = mongoose.model("Product", productSchema);
