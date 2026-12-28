@@ -1,11 +1,94 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Savy Thrift | Thrift Smart. Dress Different.</title><link rel="stylesheet" href="/css/style.css"></head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
 <body>
-  <div class="announcement">PRE-LOVED STYLE. FRESH FINDS. EVERY DAY.</div>
-  <%- include('partials/navbar') %>
-  <section class="hero"><p>CURATED SECONDHAND FASHION</p><h1>OLD CLOTHES.<br><span>NEW ENERGY.</span></h1><a class="button" href="#products">EXPLORE THE DROP</a></section>
-  <main class="container" id="products"><h2>THE LATEST DROP</h2><p id="product-message">Loading products from the database...</p><div class="grid" id="product-list"></div></main>
-  <%- include('partials/footer') %>
-  <script src="/js/store.js"></script>
-</body></html>
+    <%- include('partials/navbar', { activePage: 'home' }) %>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-layout">
+                <div class="hero-content">
+                    <span class="section-label">CURATED SECONDHAND FASHION</span>
+                    <h1>OLD CLOTHES.<br><em>NEW ENERGY.</em></h1>
+                    <p>One-of-a-kind pieces, timeless streetwear and everyday essentials. Give great style another life.</p>
+                    <a class="btn button-lime" href="#collection">EXPLORE THE DROP ↗</a>
+                </div>
+
+                <div class="hero-image" role="img" aria-label="Vintage streetwear fashion"></div>
+            </div>
+        </section>
+
+        <section class="store-benefits">
+            <div class="container d-flex flex-wrap justify-content-center gap-3 gap-md-5">
+                <span>✦ Curated Finds</span>
+                <span>✦ Affordable Style</span>
+                <span>✦ Sustainable Fashion</span>
+                <span>✦ Nationwide Delivery</span>
+            </div>
+        </section>
+
+        <section class="content-section container" id="categories">
+            <div class="content-section-header">
+                <div>
+                    <span class="section-label">FIND YOUR VIBE</span>
+                    <h2>SHOP BY STYLE<span class="accent-dot">.</span></h2>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-6 col-md-4">
+                    <a class="category-card category-card-hoodies" href="#collection">
+                        <span>HOODIES &amp; SWEATS ↗</span>
+                    </a>
+                </div>
+
+                <div class="col-6 col-md-4">
+                    <a class="category-card category-card-tees" href="#collection">
+                        <span>VINTAGE TEES ↗</span>
+                    </a>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <a class="category-card category-card-jackets" href="#collection">
+                        <span>JACKETS &amp; LAYERS ↗</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section container" id="collection">
+            <div class="content-section-header">
+                <div>
+                    <span class="section-label">HANDPICKED FOR YOU</span>
+                    <h2>THE LATEST DROP<span class="accent-dot">.</span></h2>
+                </div>
+
+                <span class="product-count" id="product-count">LOADING PRODUCTS...</span>
+            </div>
+
+            <p id="product-message" class="status-message" aria-live="polite">Loading products from the database...</p>
+
+            <div class="row g-3 g-lg-4" id="product-list"></div>
+        </section>
+
+        <section class="promotional-banner">
+            <div class="container">
+                <span class="section-label">MORE THAN JUST FASHION</span>
+                <h2>GOOD STYLE DESERVES<br><em>A SECOND CHANCE.</em></h2>
+                <a class="btn button-lime" href="#collection">SHOP THE COLLECTION ↗</a>
+            </div>
+        </section>
+    </main>
+
+    <%- include('partials/footer') %>
+
+    <script src="/js/store.js"></script>
+    <script src="/js/auth.js"></script>
+</body>
+</html>
