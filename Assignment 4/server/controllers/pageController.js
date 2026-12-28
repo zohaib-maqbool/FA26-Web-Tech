@@ -1,6 +1,16 @@
-const Product = require('../models/Product');
-exports.home = async (req, res, next) => { try { const products = await Product.find().sort({ createdAt: -1 }); res.render('index', { products }); } catch (error) { next(error); } };
-exports.product = async (req, res, next) => { try { const product = await Product.findById(req.params.id); if (!product) return res.status(404).render('product', { product: null }); res.render('product', { product }); } catch (error) { next(error); } };
-exports.cart = (req, res) => res.render('cart');
-exports.login = (req, res) => res.render('login');
-exports.register = (req, res) => res.render('register');
+function showHome(req, res) {
+    res.render("index", { title: "Savy Thrift | Thrift Smart. Dress Different.", activePage: "home" });
+}
+function showProduct(req, res) {
+    res.render("product", { title: "Product Details | Savy Thrift", activePage: "product" });
+}
+function showCart(req, res) {
+    res.render("cart", { title: "Your Cart | Savy Thrift", activePage: "cart" });
+}
+function showLogin(req, res) {
+    res.render("login", { title: "Login | Savy Thrift", activePage: "login" });
+}
+function showRegister(req, res) {
+    res.render("register", { title: "Create Account | Savy Thrift", activePage: "register" });
+}
+module.exports = { showHome, showProduct, showCart, showLogin, showRegister };
