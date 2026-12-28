@@ -1,1 +1,17 @@
-<header class="site-header"><nav class="nav"><a class="brand" href="/">SAVY THRIFT</a><div><a href="/">SHOP</a><a href="/cart">CART <span id="cart-count">0</span></a><a href="/login">LOGIN</a><a href="/register">REGISTER</a></div></nav></header>
+<div class="announcement-bar">PRE-LOVED STYLE. FRESH FINDS. EVERY DAY.</div>
+<header class="site-header">
+    <nav class="navbar navbar-expand-md">
+        <div class="container">
+            <a class="navbar-brand" href="/">SAVY THRIFT<span>.</span></a>
+            <input type="checkbox" id="nav-toggle" class="nav-checkbox">
+            <label for="nav-toggle" class="nav-toggle-button" aria-label="Toggle navigation">☰</label>
+            <div class="navigation-links">
+                <a class="<%= activePage === 'home' ? 'active' : '' %>" href="/">Home</a>
+                <a href="/#collection">Shop All</a>
+                <a href="/#categories">Categories</a>
+                <a class="navigation-cart-link <%= activePage === 'cart' ? 'active' : '' %>" href="/cart">🛒 Cart <small id="cart-count">0</small></a>
+                <a id="account-link" href="/login">LOGIN / REGISTER</a>
+            </div>
+        </div>
+    </nav>
+</header>
