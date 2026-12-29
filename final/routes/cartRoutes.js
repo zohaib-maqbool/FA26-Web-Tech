@@ -8,7 +8,7 @@ const MAX_QUANTITY = 4;
 const FREE_SHIPPING_THRESHOLD = 2100;
 const SHIPPING_CHARGE = 200;
 
-// Display the cart page.
+// Show the cart and load all cart products with one database query.
 router.get("/", async (req, res, next) => {
     try {
         const cart = req.session.cart || [];
@@ -24,34 +24,47 @@ router.get("/", async (req, res, next) => {
             });
         }
 
-        // Fetch all cart products in one database query.
-        const productIds = cart
-            .filter(item => mongoose.isValidObjectId(item.productId))
-            .map(item => item.productId);
+        const validCart = cart.filter(item =>
+            mongoose.isValidObjectId(item.productId)
+        );
+
+        const productIds = validCart.map(item => item.productId);
 
         const products = await Product.find({
             _id: { $in: productIds }
         });
 
-        const cartItems = cart
-            .map(item => {
-                const product = products.find(
-                    currentProduct => currentProduct._id.toString() === item.productId.toString()
-                );
+        const foundProductIds = products.map(product => product._id.toString());
 
-                if (!product) {
-                    return null;
-                }
+        // Remove invalid or deleted products from the session cart.
+        const cleanedCart = validCart.filter(item =>
+            foundProductIds.includes(item.productId.toString())
+        );
 
-                const quantity = Number(item.qty) || 0;
+        const removedCount = cart.length - cleanedCart.length;
 
-                return {
-                    product,
-                    quantity,
-                    lineTotal: product.price * quantity
-                };
-            })
-            .filter(item => item !== null);
+        if (removedCount > 0) {
+            req.session.cart = cleanedCart;
+            req.flash(
+                "error",
+                "One or more products were no longer available and have been removed from your cart."
+            );
+        }
+
+        const cartItems = cleanedCart.map(item => {
+            const product = products.find(
+                currentProduct =>
+                    currentProduct._id.toString() === item.productId.toString()
+            );
+
+            const quantity = Number(item.qty) || 0;
+
+            return {
+                product,
+                quantity,
+                lineTotal: product.price * quantity
+            };
+        });
 
         const subtotal = cartItems.reduce(
             (total, item) => total + item.lineTotal,
@@ -139,6 +152,96 @@ router.post("/add/:id", async (req, res, next) => {
     } catch (error) {
         next(error);
     }
+});
+
+// Update the quantity of one cart item.
+router.post("/update/:id", async (req, res, next) => {
+    try {
+        const productId = req.params.id;
+
+        if (!mongoose.isValidObjectId(productId)) {
+            req.flash("error", "Invalid product.");
+            return res.redirect("/cart");
+        }
+
+        const cart = req.session.cart || [];
+        const item = cart.find(
+            cartItem => cartItem.productId.toString() === productId
+        );
+
+        if (!item) {
+            req.flash("error", "This item is not in your cart.");
+            return res.redirect("/cart");
+        }
+
+        const quantity = Number.parseInt(req.body.qty, 10);
+
+        if (!Number.isInteger(quantity)) {
+            req.flash("error", "Please enter a valid quantity.");
+            return res.redirect("/cart");
+        }
+
+        // A quantity of zero or less removes the item.
+        if (quantity <= 0) {
+            req.session.cart = cart.filter(
+                cartItem => cartItem.productId.toString() !== productId
+            );
+            req.flash("success", "Item removed from your cart.");
+            return res.redirect("/cart");
+        }
+
+        const product = await Product.findById(productId);
+
+        if (!product) {
+            req.session.cart = cart.filter(
+                cartItem => cartItem.productId.toString() !== productId
+            );
+            req.flash("error", "This product is no longer available and was removed.");
+            return res.redirect("/cart");
+        }
+
+        const allowedLimit = Math.min(MAX_QUANTITY, product.stock);
+
+        if (quantity > allowedLimit) {
+            req.flash(
+                "error",
+                `Quantity cannot exceed ${allowedLimit} for ${product.name}.`
+            );
+            return res.redirect("/cart");
+        }
+
+        if (product.stock < 1) {
+            req.flash("error", `${product.name} is out of stock.`);
+            return res.redirect("/cart");
+        }
+
+        item.qty = quantity;
+        req.session.cart = cart;
+
+        req.flash("success", "Cart quantity updated.");
+        res.redirect("/cart");
+    } catch (error) {
+        next(error);
+    }
+});
+
+// Remove one item from the cart.
+router.post("/remove/:id", (req, res) => {
+    const productId = req.params.id;
+
+    req.session.cart = (req.session.cart || []).filter(
+        item => item.productId.toString() !== productId
+    );
+
+    req.flash("success", "Item removed from your cart.");
+    res.redirect("/cart");
+});
+
+// Remove every item from the cart.
+router.post("/clear", (req, res) => {
+    req.session.cart = [];
+    req.flash("success", "Your cart has been cleared.");
+    res.redirect("/cart");
 });
 
 module.exports = router;
