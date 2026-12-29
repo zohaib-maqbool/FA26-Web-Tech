@@ -1,68 +1,141 @@
 const express = require("express");
 const mongoose = require("mongoose");
-const Product = require("../models/Product");
-
 const router = express.Router();
 
-const MAX_QUANTITY = 4;
+const Product = require("../models/Product");
 
-router.post("/add/:id", async function (req, res, next) {
+const MAX_QUANTITY = 4;
+const FREE_SHIPPING_THRESHOLD = 2100;
+const SHIPPING_CHARGE = 200;
+
+// Display the cart page.
+router.get("/", async (req, res, next) => {
     try {
-        const returnTo = req.get("Referer") || "/";
+        const cart = req.session.cart || [];
+
+        if (cart.length === 0) {
+            return res.render("cart", {
+                cartItems: [],
+                subtotal: 0,
+                shipping: 0,
+                grandTotal: 0,
+                amountForFreeShipping: FREE_SHIPPING_THRESHOLD,
+                isFreeShipping: false
+            });
+        }
+
+        // Fetch all cart products in one database query.
+        const productIds = cart
+            .filter(item => mongoose.isValidObjectId(item.productId))
+            .map(item => item.productId);
+
+        const products = await Product.find({
+            _id: { $in: productIds }
+        });
+
+        const cartItems = cart
+            .map(item => {
+                const product = products.find(
+                    currentProduct => currentProduct._id.toString() === item.productId.toString()
+                );
+
+                if (!product) {
+                    return null;
+                }
+
+                const quantity = Number(item.qty) || 0;
+
+                return {
+                    product,
+                    quantity,
+                    lineTotal: product.price * quantity
+                };
+            })
+            .filter(item => item !== null);
+
+        const subtotal = cartItems.reduce(
+            (total, item) => total + item.lineTotal,
+            0
+        );
+
+        const isFreeShipping = subtotal >= FREE_SHIPPING_THRESHOLD;
+        const shipping = cartItems.length === 0
+            ? 0
+            : (isFreeShipping ? 0 : SHIPPING_CHARGE);
+
+        const grandTotal = subtotal + shipping;
+        const amountForFreeShipping = Math.max(
+            0,
+            FREE_SHIPPING_THRESHOLD - subtotal
+        );
+
+        res.render("cart", {
+            cartItems,
+            subtotal,
+            shipping,
+            grandTotal,
+            amountForFreeShipping,
+            isFreeShipping
+        });
+    } catch (error) {
+        next(error);
+    }
+});
+
+// Add a product to the session cart.
+router.post("/add/:id", async (req, res, next) => {
+    try {
         const productId = req.params.id;
 
         if (!mongoose.isValidObjectId(productId)) {
-            req.flash("error", "This product could not be found.");
-            return res.redirect(returnTo);
+            req.flash("error", "Invalid product.");
+            return res.redirect("/");
         }
 
         const product = await Product.findById(productId);
 
         if (!product) {
-            req.flash("error", "This product could not be found.");
-            return res.redirect(returnTo);
+            req.flash("error", "Product not found.");
+            return res.redirect("/");
         }
 
         if (product.stock < 1) {
             req.flash("error", `${product.name} is out of stock.`);
-            return res.redirect(returnTo);
+            return res.redirect("back");
         }
 
-        const requestedQty = req.body.qty === undefined ? 1 : Number(req.body.qty);
+        const requestedQty = Number.parseInt(req.body.qty || "1", 10);
 
         if (!Number.isInteger(requestedQty) || requestedQty < 1) {
             req.flash("error", "Please enter a valid quantity.");
-            return res.redirect(returnTo);
+            return res.redirect("back");
         }
 
-        if (!req.session.cart) {
-            req.session.cart = [];
-        }
+        const cart = req.session.cart || [];
+        const existingItem = cart.find(
+            item => item.productId.toString() === productId
+        );
 
-        const existingItem = req.session.cart.find(function (item) {
-            return item.productId === product._id.toString();
-        });
-
-        const currentQty = existingItem ? existingItem.qty : 0;
-        const newQty = currentQty + requestedQty;
+        const currentQty = existingItem ? Number(existingItem.qty) : 0;
         const allowedLimit = Math.min(MAX_QUANTITY, product.stock);
 
-        if (newQty > allowedLimit) {
-            req.flash("error", `The limit for ${product.name} is ${allowedLimit}. Nothing was added.`);
-            return res.redirect(returnTo);
+        if (currentQty + requestedQty > allowedLimit) {
+            req.flash(
+                "error",
+                `You can add only up to ${allowedLimit} of ${product.name} (limited by quantity or available stock).`
+            );
+            return res.redirect("back");
         }
 
         if (existingItem) {
-            existingItem.qty = newQty;
+            existingItem.qty = currentQty + requestedQty;
         } else {
-            req.session.cart.push({
-                productId: product._id.toString(),
-                qty: requestedQty
-            });
+            cart.push({ productId, qty: requestedQty });
         }
 
-        req.flash("success", `${product.name} added to cart`);
-        return res.redirect(returnTo);
+        req.session.cart = cart;
+        req.flash("success", `${product.name} added to cart.`);
+        res.redirect("back");
     } catch (error) {
         next(error);
     }
