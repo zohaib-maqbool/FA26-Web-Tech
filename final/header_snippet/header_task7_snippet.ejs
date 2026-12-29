@@ -1,0 +1,25 @@
+<!-- Add this cart link inside your existing navigation bar. -->
+<a href="/cart" class="nav-link">
+    Cart
+    <span class="badge bg-dark rounded-pill"><%= cartCount %></span>
+</a>
+
+<!-- Add this alert block near the beginning of the header partial,
+     after the navigation bar and before the page content. -->
+<% if (flash && flash.success && flash.success.length > 0) { %>
+    <% flash.success.forEach(message => { %>
+        <div class="alert alert-success alert-dismissible fade show m-3" role="alert">
+            <%= message %>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    <% }) %>
+<% } %>
+
+<% if (flash && flash.error && flash.error.length > 0) { %>
+    <% flash.error.forEach(message => { %>
+        <div class="alert alert-danger alert-dismissible fade show m-3" role="alert">
+            <%= message %>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    <% }) %>
+<% } %>
