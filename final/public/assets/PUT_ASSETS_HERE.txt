@@ -1,0 +1,1 @@
+Copy the original Assignment 2 assets folder contents here. Keep logo.png at public/assets/logo.png.
