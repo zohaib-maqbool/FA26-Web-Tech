@@ -1,6 +1,21 @@
 <%- include("partials/header") %>
 
 <main class="container py-5">
+    <% if (successMessages && successMessages.length) { %>
+        <div class="alert alert-success" role="alert">
+            <% successMessages.forEach(function(message) { %>
+                <p class="mb-0"><%= message %></p>
+            <% }); %>
+        </div>
+    <% } %>
+    <% if (errorMessages && errorMessages.length) { %>
+        <div class="alert alert-danger" role="alert">
+            <% errorMessages.forEach(function(message) { %>
+                <p class="mb-0"><%= message %></p>
+            <% }); %>
+        </div>
+    <% } %>
+
     <div class="row g-5 align-items-start">
         <div class="col-12 col-md-6">
             <% if (product.image) { %>
@@ -27,7 +42,13 @@
             </p>
             <p><strong>Stock:</strong> <%= product.stock %></p>
 
-            <a href="/" class="btn btn-dark mt-3">Back to Shop</a>
+            <form action="/cart/add/<%= product._id %>" method="POST" class="mt-4">
+                <label for="qty" class="form-label">Quantity</label>
+                <input type="number" id="qty" name="qty" class="form-control mb-3" min="1" max="<%= Math.min(4, product.stock) %>" value="1" required <%= product.stock < 1 ? "disabled" : "" %>>
+                <button type="submit" class="btn btn-dark w-100" <%= product.stock < 1 ? "disabled" : "" %>>Add to Cart</button>
+            </form>
+
+            <a href="/" class="btn btn-outline-dark mt-3">Back to Shop</a>
         </div>
     </div>
 </main>

@@ -1,6 +1,21 @@
 <%- include("partials/header") %>
 
 <main class="container py-5">
+    <% if (successMessages && successMessages.length) { %>
+        <div class="alert alert-success" role="alert">
+            <% successMessages.forEach(function(message) { %>
+                <p class="mb-0"><%= message %></p>
+            <% }); %>
+        </div>
+    <% } %>
+    <% if (errorMessages && errorMessages.length) { %>
+        <div class="alert alert-danger" role="alert">
+            <% errorMessages.forEach(function(message) { %>
+                <p class="mb-0"><%= message %></p>
+            <% }); %>
+        </div>
+    <% } %>
+
     <section class="text-center mb-5">
         <p class="text-uppercase fw-bold small mb-2">PRE-LOVED STYLE. FRESH FINDS. EVERY DAY.</p>
         <h1 class="display-5 fw-bold">Thrift Smart. Dress Different.</h1>
@@ -37,7 +52,12 @@
                                     <a href="/products/<%= product._id %>" class="text-decoration-none text-dark"><%= product.name %></a>
                                 </h3>
                                 <p class="fw-bold mt-auto mb-0">Rs. <%= Number(product.price).toFixed(2) %></p>
-                                <a href="/products/<%= product._id %>" class="btn btn-dark btn-sm mt-3">View Product</a>
+                                <a href="/products/<%= product._id %>" class="btn btn-outline-dark btn-sm mt-3">View Product</a>
+                                <form action="/cart/add/<%= product._id %>" method="POST" class="mt-2">
+                                    <button type="submit" class="btn btn-dark btn-sm w-100" <%= product.stock < 1 ? "disabled" : "" %>>
+                                        <%= product.stock < 1 ? "Out of Stock" : "Add to Cart" %>
+                                    </button>
+                                </form>
                             </div>
                         </article>
                     </div>
