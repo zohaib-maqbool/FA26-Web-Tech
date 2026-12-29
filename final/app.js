@@ -16,7 +16,12 @@ app.use(express.static(path.join(__dirname, "public")));
 app.use("/", require("./routes/pageRoutes"));
 
 app.use(function (req, res) {
-    res.status(404).send("Page not found");
+    res.status(404).render("not-found");
+});
+
+app.use(function (error, req, res, next) {
+    console.error("Application error:", error);
+    res.status(500).render("server-error");
 });
 
 async function startServer() {
