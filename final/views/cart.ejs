@@ -3,18 +3,6 @@
 <main class="container my-5">
     <h1 class="mb-4">Your Shopping Cart</h1>
 
-    <% if (successMessages && successMessages.length > 0) { %>
-        <% successMessages.forEach(message => { %>
-            <div class="alert alert-success"><%= message %></div>
-        <% }) %>
-    <% } %>
-
-    <% if (errorMessages && errorMessages.length > 0) { %>
-        <% errorMessages.forEach(message => { %>
-            <div class="alert alert-danger"><%= message %></div>
-        <% }) %>
-    <% } %>
-
     <% if (cartItems.length === 0) { %>
         <div class="text-center py-5">
             <h3>Your cart is empty</h3>

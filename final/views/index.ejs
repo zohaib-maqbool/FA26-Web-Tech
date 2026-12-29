@@ -1,70 +1,109 @@
 <%- include("partials/header") %>
 
-<main class="container py-5">
-    <% if (successMessages && successMessages.length) { %>
-        <div class="alert alert-success" role="alert">
-            <% successMessages.forEach(function(message) { %>
-                <p class="mb-0"><%= message %></p>
-            <% }); %>
-        </div>
-    <% } %>
-    <% if (errorMessages && errorMessages.length) { %>
-        <div class="alert alert-danger" role="alert">
-            <% errorMessages.forEach(function(message) { %>
-                <p class="mb-0"><%= message %></p>
-            <% }); %>
-        </div>
-    <% } %>
-
-    <section class="text-center mb-5">
-        <p class="text-uppercase fw-bold small mb-2">PRE-LOVED STYLE. FRESH FINDS. EVERY DAY.</p>
-        <h1 class="display-5 fw-bold">Thrift Smart. Dress Different.</h1>
-        <p class="lead">Discover unique pre-loved pieces for your everyday style.</p>
-    </section>
-
-    <section id="products">
-        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
-            <div>
-                <p class="text-uppercase small fw-bold mb-1">OUR COLLECTION</p>
-                <h2 class="h3 fw-bold mb-0">Shop the latest finds</h2>
+    <main>
+        <section class="hero">
+            <div class="container hero-inner">
+                <div class="hero-copy">
+                    <span class="eyebrow">CURATED SECONDHAND FASHION</span>
+                    <h1>
+                        OLD CLOTHES.<br>
+                        <em>NEW ENERGY.</em>
+                    </h1>
+                    <p>
+                        One-of-a-kind pieces, timeless streetwear
+                        and everyday essentials.
+                        Give great style another life.
+                    </p>
+                    <a class="btn btn-lime" href="#collection">
+                        EXPLORE THE DROP
+                    </a>
+                </div>
+                <div class="hero-photo" role="img" aria-label="Vintage streetwear fashion">
+                </div>
             </div>
-        </div>
-
-        <% if (products.length === 0) { %>
-            <p class="text-center py-5">No products available</p>
-        <% } else { %>
-            <div class="row g-4">
-                <% products.forEach(function(product) { %>
-                    <div class="col-12 col-sm-6 col-lg-3">
-                        <article class="card h-100 border-0 shadow-sm">
-                            <a href="/products/<%= product._id %>" class="text-decoration-none">
-                                <% if (product.image) { %>
-                                    <img src="<%= product.image %>" class="card-img-top" alt="<%= product.name %>" style="height: 260px; object-fit: cover;">
-                                <% } else { %>
-                                    <div class="d-flex align-items-center justify-content-center bg-light" style="height: 260px;">
-                                        <span class="text-muted">Savy Thrift</span>
-                                    </div>
-                                <% } %>
-                            </a>
-                            <div class="card-body d-flex flex-column">
-                                <p class="small text-uppercase text-muted mb-1"><%= product.category %></p>
-                                <h3 class="h6 fw-bold">
-                                    <a href="/products/<%= product._id %>" class="text-decoration-none text-dark"><%= product.name %></a>
-                                </h3>
-                                <p class="fw-bold mt-auto mb-0">Rs. <%= Number(product.price).toFixed(2) %></p>
-                                <a href="/products/<%= product._id %>" class="btn btn-outline-dark btn-sm mt-3">View Product</a>
-                                <form action="/cart/add/<%= product._id %>" method="POST" class="mt-2">
-                                    <button type="submit" class="btn btn-dark btn-sm w-100" <%= product.stock < 1 ? "disabled" : "" %>>
-                                        <%= product.stock < 1 ? "Out of Stock" : "Add to Cart" %>
-                                    </button>
-                                </form>
-                            </div>
-                        </article>
-                    </div>
-                <% }); %>
+        </section>
+        <section class="perks">
+            <div class="container d-flex flex-wrap justify-content-center gap-3 gap-md-5">
+                <span>Curated Finds</span>
+                <span>Affordable Style</span>
+                <span>Sustainable Fashion</span>
+                <span>Nationwide Delivery</span>
             </div>
-        <% } %>
-    </section>
-</main>
+        </section>
+        <section class="section container" id="categories">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">FIND YOUR VIBE</span>
+                    <h2>
+                        SHOP BY STYLE
+                        <span class="green-dot">.</span>
+                    </h2>
+                </div>
+            </div>
+            <div class="row g-3">
+                <div class="col-6 col-md-4">
+                    <a href="#collection" class="category category-one">
+                        <span>HOODIES & SWEATS ↗</span>
+                    </a>
+                </div>
+                <div class="col-6 col-md-4">
+                    <a href="#collection" class="category category-two">
+                        <span>VINTAGE TEES ↗</span>
+                    </a>
+                </div>
+                <div class="col-12 col-md-4">
+                    <a href="#collection" class="category category-three">
+                        <span>JACKETS & LAYERS ↗</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+        <section class="section container" id="collection">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">HANDPICKED FOR YOU</span>
+                    <h2>THE LATEST DROP<span class="green-dot">.</span></h2>
+                </div>
+                <span class="collection-count"><%= products.length %> UNIQUE FINDS</span>
+            </div>
+            <% if (products.length === 0) { %>
+                <p class="text-center py-5">No products available</p>
+            <% } else { %>
+                <div class="row g-3 g-lg-4">
+                    <% products.forEach(product => { %>
+                        <div class="col-6 col-md-4 col-lg-3">
+                            <article class="product-card">
+                                <a href="/products/<%= product._id %>" class="product-image">
+                                    <img src="<%= product.image %>" alt="<%= product.name %>">
+                                </a>
+                                <div class="product-info">
+                                    <span class="product-label"><%= product.category %></span>
+                                    <a class="product-name" href="/products/<%= product._id %>"><%= product.name %></a>
+                                    <div class="price">Rs. <%= product.price.toFixed(2) %></div>
+                                    <form action="/cart/add/<%= product._id %>" method="POST">
+                                        <button type="submit" class="add-btn" <%= product.stock < 1 ? "disabled" : "" %>>
+                                            <%= product.stock < 1 ? "OUT OF STOCK" : "ADD TO CART +" %>
+                                        </button>
+                                    </form>
+                                </div>
+                            </article>
+                        </div>
+                    <% }) %>
+                </div>
+            <% } %>
+        </section>
+        <section class="bottom-banner">
+            <div class="container">
+                <span class="eyebrow">MORE THAN JUST FASHION</span>
+                <h2>
+                    GOOD STYLE DESERVES<br>
+                    <em>A SECOND CHANCE.</em>
+                </h2>
+                <a href="#collection" class="btn btn-lime">
+                    SHOP THE COLLECTION
+                </a>
+            </div>
+        </section>
+    </main>
 
 <%- include("partials/footer") %>

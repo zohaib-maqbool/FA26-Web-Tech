@@ -45,10 +45,11 @@ router.get("/", async (req, res, next) => {
 
         if (removedCount > 0) {
             req.session.cart = cleanedCart;
-            req.flash(
-                "error",
+            // flashLocals has already run, so add to this response directly.
+            res.locals.flash.error.push(
                 "One or more products were no longer available and have been removed from your cart."
             );
+            res.locals.cartCount = cleanedCart.reduce((total, item) => total + item.qty, 0);
         }
 
         const cartItems = cleanedCart.map(item => {

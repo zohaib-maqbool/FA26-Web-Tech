@@ -156,6 +156,7 @@ All seven tasks were committed and pushed to the GitHub repository using meaning
 ### 10. AI Tools Used
 
 - ChatGPT (GPT) — used for coding assistance, debugging, implementation guidance and project documentation.
+- Claude — used for fixing bugs, capturing screenshots and preparing the submission PDF.
 
 ### 11. Conclusion
 
